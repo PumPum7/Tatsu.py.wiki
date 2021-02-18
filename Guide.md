@@ -5,7 +5,7 @@ There are three end points of the API currently:
 ### 1. Get Profile
 ```python
 async def get_profile():
-    wrapper = tatsumaki.wrapper.ApiWrapper(key=APIKEY)
+    wrapper = tatsu.wrapper.ApiWrapper(key=APIKEY)
     result = await wrapper.get_profile(user_id)
     return result
 ```
@@ -28,7 +28,7 @@ This will return a user profile object with the following structure:
 ### 2. Get the ranking of a specified member in a specified server
 ```python
 async def get_member_ranking():
-    wrapper = tatsumaki.wrapper.ApiWrapper(key=APIKEY)
+    wrapper = tatsu.wrapper.ApiWrapper(key=APIKEY)
     result = await wrapper.get_member_ranking(server_id, user_id)
     return result
 ```
@@ -44,7 +44,7 @@ This returns the members ranking object with the following structure:
 ### 3. Get the guild ranks 
 ```python
 async def get_guild_rankings():
-    wrapper = tatsumaki.wrapper.ApiWrapper(key=APIKEY)
+    wrapper = tatsu.wrapper.ApiWrapper(key=APIKEY)
     result = await wrapper.get_guild_rankings(guild_id, offset=0) # The default value for offset is 0
     return result
 ```
