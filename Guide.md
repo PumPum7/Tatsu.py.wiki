@@ -21,6 +21,7 @@ This will return a user profile object with the following structure:
 | info_box | str | The users current info box |
 | reputation | int | The number of reputation points the user has |
 | subscription_type | int | The users subscription type. See below for more information |
+| subscription_renewal | datetime | A datetime object representing the next renewal time for the users supporter. |
 | title | str | The title of the profile card |
 | tokens | int | The amount of tokens a user has |
 | username | str | The user's username |
@@ -35,6 +36,9 @@ This will return a user profile object with the following structure:
 | 1 | Supporter | 
 | 2 | Supporter+ | 
 | 3 | Supporter++ | 
+
+> Note: The renewal will be a year 0 datetime object if the user is not a supporter.
+
 
 ### 2. Get the ranking of a specified member in a specified server
 ```python
@@ -56,9 +60,12 @@ This returns the members ranking object with the following structure:
 ```python
 async def get_guild_rankings():
     wrapper = tatsu.wrapper.ApiWrapper(key=APIKEY)
-    result = await wrapper.get_guild_rankings(guild_id, offset=0) # The default value for offset is 0
+    result = await wrapper.get_guild_rankings(guild_id, timeframe="month", offset=0) # 
     return result
 ```
+> The default value for offset is 0
+> The default value for timeframe is all but it can also be month or week
+
 This returns a guild rank object with the following structure:
 | Field | Type | Description |
 | ----------- | ----------- | ----------- | 
